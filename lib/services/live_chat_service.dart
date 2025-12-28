@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:socket_io_client/socket_io_client.dart' as IO;
-import 'package:tutoke_app/models/match_model.dart';
 import 'package:tutoke_app/models/user_data_model.dart';
 import 'dart:async';
-import 'package:tutoke_app/providers/user_provider.dart';
-import 'package:provider/provider.dart';
 import 'package:tutoke_app/util/helpers/debug_utils.dart';
-import 'package:tutoke_app/models/environment_model.dart';
 
+// Stub Socket Service - No actual socket connections for UI-only mode
 class LiveChatSocketService {
   // Singleton instance
   static final LiveChatSocketService _instance =
@@ -21,112 +17,54 @@ class LiveChatSocketService {
     return _instance;
   }
 
-  IO.Socket? socket;
-
   // Stream controller to broadcast messages
   final StreamController<dynamic> _messageController =
       StreamController.broadcast();
 
   Stream<dynamic> get messagesStream => _messageController.stream;
 
-  // Initialize and connect the socket
+  // Initialize and connect the socket (stub)
   void initSocket(BuildContext context) {
-    final token = Provider.of<UserProvider>(context, listen: false).accessToken;
-    if (socket == null) {
-      socket = IO.io(Environment.chatBaseApiUrl, <String, dynamic>{
-        'transports': ['websocket'],
-        'autoConnect': false,
-        'auth': {
-          'token': token, // Send the token or headers here
-        },
-        'extraHeaders': {'Authorization': 'Bearer $token'},
-      });
-
-      // Connect to the socket
-      socket?.connect();
-
-      // Handle connection
-      socket?.on('connect', (_) {
-        debugPrintCustom('Connected to the chat server');
-      });
-
-      // Listen for messages
-      socket?.on('message', (data) {
-        debugPrintCustom('New message received: $data');
-        _messageController.add(data); // Add the message to the stream
-      });
-
-      // Handle errors
-      socket?.on('error', (error) {
-        debugPrintCustom('Socket error: $error');
-      });
-    }
+    debugPrintCustom('Stub: Socket initialization skipped (UI-only mode)');
+    // No-op for UI-only mode
   }
 
-  // Send a message
+  // Send a message (stub)
   void sendMessage(String roomId, String message) {
-    socket?.emit('message', {'roomId': roomId, 'message': message});
+    debugPrintCustom('Stub: sendMessage called (no socket call)');
   }
 
-  // Send a message to a room
+  // Send a message to a room (stub)
   void sendMessageToRoom(String room, dynamic message) {
-    socket?.emit('message', {
-      'room': room,
-      'message': message,
-    });
-    debugPrintCustom('Sent message to $room: $message');
+    debugPrintCustom('Stub: sendMessageToRoom called (no socket call)');
   }
 
-  // Join a room
+  // Join a room (stub)
   void joinRoom(String roomId) {
-    socket?.emit('join_room', {'roomId': roomId});
+    debugPrintCustom('Stub: joinRoom called (no socket call)');
   }
 
-  // Listen for messages from a room
+  // Listen for messages from a room (stub)
   void listenForMessages(String room) {
-    socket?.on('message_$room', (data) {
-      debugPrintCustom('Message from $room: $data');
-      _messageController.add({
-        'room': room,
-        'data': data,
-      });
-    });
+    debugPrintCustom('Stub: listenForMessages called (no socket call)');
   }
 
   void listenUserForMessages(List<UserDataModel> rooms) {
-    for (var item in rooms) {
-      var room = item.room;
-      socket?.on('message_$room', (data) {
-        debugPrintCustom('Message from $room: $data');
-        _messageController.add({
-          'room': room,
-          'data': data,
-        });
-      });
-    }
+    debugPrintCustom('Stub: listenUserForMessages called (no socket call)');
   }
 
-  // Join multiple rooms
+  // Join multiple rooms (stub)
   void joinRooms(List<String> rooms) {
-    for (var room in rooms) {
-      socket?.emit('join_room', room);
-      debugPrintCustom('Joined room: $room');
-    }
+    debugPrintCustom('Stub: joinRooms called (no socket call)');
   }
-
 
   void joinUserRooms(List<UserDataModel> rooms) {
-    for (var room in rooms) {
-      // TODO: BUGGY CODE BELOW, FIX
-      socket?.emit('join_room', room.room);
-      debugPrintCustom('Joined room: ${room.room}');
-    }
+    debugPrintCustom('Stub: joinUserRooms called (no socket call)');
   }
 
-  // Close the socket
+  // Close the socket (stub)
   void disconnect() {
-    socket?.disconnect();
-    debugPrintCustom('Disconnected from Socket.IO');
+    debugPrintCustom('Stub: disconnect called (no socket to disconnect)');
   }
 
   // Dispose the stream controller

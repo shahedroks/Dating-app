@@ -27,38 +27,18 @@ class ProfileController {
   //     If the data doesn't match the expected format, the function logs a message indicating an invalid format.
   Future<void> _handleProfileUpdate(BuildContext context, dynamic data,
       [String? field]) async {
-    debugPrintCustom('Handle profile update data $data');
+    debugPrintCustom('Stub: Handle profile update (no API call, updating provider directly)');
     try {
-      final updateResponse =
-          await ApiService.updateCurrentUserProfile(context, data);
-
-      if (updateResponse != null && updateResponse['data'] != null) {
-        if (field != null &&
-            data is Map<String, dynamic> &&
-            data.containsKey(field)) {
-          // Single field update
-          final updatedValue = updateResponse['data'][field];
-          if (updatedValue != null) {
-            _userProvider.updateFields(field, updatedValue);
-          } else {
-            debugPrintCustom('Field "$field" not found in response data');
-            throw Exception('Field "$field" not found in response data');
-          }
-        } else if (data is Map<String, dynamic>) {
-          // Multiple fields update
-          data.forEach((key, value) {
-            final updatedValue = updateResponse['data'][key];
-            if (updatedValue != null) {
-              _userProvider.updateFields(key, updatedValue);
-            } else {
-              debugPrintCustom('Field "$key" not found in response data');
-              throw Exception('Field "$key" not found in response data');
-            }
-          });
-        } else {
-          debugPrintCustom('Invalid data format');
-          throw Exception('Invalid data format');
+      // Update provider directly without API call for UI-only mode
+      if (field != null && data is Map<String, dynamic> && data.containsKey(field)) {
+        // Single field update
+        final updatedValue = data[field];
+        if (updatedValue != null) {
+          _userProvider.updateFields(field, updatedValue);
         }
+      } else if (data is Map<String, dynamic>) {
+        // Multiple fields update
+        _userProvider.updateFields(data);
       }
     } catch (e) {
       debugPrintCustom('Error updating profile: $e');
@@ -67,17 +47,8 @@ class ProfileController {
 
   // ########################## FETCH PROFILE ##########################
   Future<void> fetchMyProfile(BuildContext context) async {
-    try {
-      final profileResponse = await ApiService.fetchCurrentUserData(context);
-      debugPrintCustom(
-          'Current User profile data response ${profileResponse?['data']}');
-      debugPrintCustom('User accessToken ${_userProvider.accessToken}');
-      if (profileResponse != null && profileResponse['data'] != null) {
-        _userProvider.updateProfileFromServer(profileResponse['data']);
-      }
-    } catch (e) {
-      debugPrintCustom('Error fetching user profile: $e');
-    }
+    debugPrintCustom('Stub: fetchMyProfile called (no API call)');
+    // No-op for UI-only mode - profile data should be managed locally
   }
 
   // ########################## UPDATE PROFILE ##########################
@@ -134,15 +105,9 @@ class ProfileController {
     await _handleProfileUpdate(context, preferences);
   }
 
-  //  ########################## FETCH PROFILE ##########################
+  //  ########################## DELETE PROFILE ##########################
   Future<bool> deleteMyProfile(BuildContext context) async {
-    try {
-      final profileResponse =
-          await ApiService.deleteCurrentUserProfile(context);
-      return profileResponse;
-    } catch (e) {
-      debugPrintCustom('Error deleting user profile: $e');
-      return false;
-    }
+    debugPrintCustom('Stub: deleteMyProfile called (no API call)');
+    return false; // Return false for UI-only mode
   }
 }

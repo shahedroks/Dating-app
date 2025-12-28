@@ -91,15 +91,15 @@ class _LoginState extends State<Login> {
 
                   const Gap(42),
 
-                  // Buttons
+                  // Buttons - Direct navigation to UserMain (UI-only mode)
                   SolidIconButton(
-                    onPressed: () async {
-                      // TODO: IF USER CANCELS LOGIN AND COMES BACK AGAIN INITIATE
-                      // THE PROCESS AGAIN
-                      await _authController.handleGoogleSignIn(context);
-                      if (context.mounted) {
-                        await _profileController.fetchMyProfile(context);
-                      }
+                    onPressed: () {
+                      // Skip authentication, directly navigate to main screen
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const UserMain()),
+                      );
                     },
                     text: 'Login with Google',
                     imagePath: 'assets/icons/google_logo.png',
@@ -107,7 +107,7 @@ class _LoginState extends State<Login> {
                   const Gap(12),
                   SolidIconButton(
                     onPressed: () {
-                      Navigator.push(
+                      Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
                             builder: (context) => const UserMain()),

@@ -18,27 +18,8 @@ class SwipeMatchController extends ChangeNotifier {
   });
 
   Future<void> performSwipeApiCall(Map<String, String> swipeData) async {
-    try {
-      debugPrintCustom('Performed swipe with data $swipeData');
-      final response = await ApiService.swipeUser(context, swipeData);
-      debugPrintCustom('previous card swipe response: $response');
-
-      final bool isMatch = checkForMatch(response);
-
-      if (isMatch && swipeData.containsKey('userId')) {
-        final userId = int.parse(swipeData['userId']!);
-        final userData = Provider.of<SwipeDataProvider>(context, listen: false)
-            .candidates
-            .firstWhere((candidate) => candidate.id == userId);
-
-        Future.delayed(
-            const Duration(seconds: 1), () => _queueOverlayMessage(userData));
-      } else {
-        debugPrintCustom('User ID missing in swipeData or no match found');
-      }
-    } catch (e) {
-      debugPrintCustom('Error occurred while swiping: $e');
-    }
+    // Stub implementation - no API call, no match overlays
+    debugPrintCustom('Stub: Swipe API call skipped');
   }
 
   void _queueOverlayMessage(UserDataModel userData) {

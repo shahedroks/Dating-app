@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tutoke_app/providers/user_provider.dart';
-import 'package:tutoke_app/services/api_service.dart';
 import 'package:tutoke_app/util/helpers/debug_utils.dart';
 
+// Stub Token Service - No token verification for UI-only mode
 class TokenService {
   static Future<String?> getAccessToken(BuildContext context) async {
     final accessToken =
@@ -12,17 +12,8 @@ class TokenService {
   }
 
   static Future<bool> verifyToken(BuildContext context) async {
-    final accessToken = await getAccessToken(context);
-
-    // Check if the access token exists
-    debugPrintCustom('Access token in verifying $accessToken');
-    if (accessToken != null && accessToken.isNotEmpty) {
-      // Verify token and fetch user profile
-      bool isValid = await ApiService.verifyToken(accessToken);
-      if (isValid) return true;
-    }
-
-    // User is not logged in
+    debugPrintCustom('Stub: verifyToken called (no API verification)');
+    // Always return false for UI-only mode
     return false;
   }
 }

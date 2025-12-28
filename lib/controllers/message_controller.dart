@@ -5,6 +5,7 @@ import 'package:tutoke_app/models/user_data_model.dart';
 import 'package:tutoke_app/services/api_service.dart';
 import 'package:tutoke_app/util/helpers/debug_utils.dart';
 
+// Message Controller - Uses API service with dummy data
 class MessageController {
   static Future<List<ChatMessageModel>> fetchMessagesById(
       BuildContext context, String userId, String currentUserId) async {

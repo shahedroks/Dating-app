@@ -62,38 +62,18 @@ class SwipeController {
     Navigator.pop(context);
   }
 
-  // Perform the API call to handle swipe
+  // Perform the API call to handle swipe (stub for UI-only mode)
   Future<bool> _performSwipeApiCall(Map<String, String> swipeData) async {
-    try {
-      final response = await ApiService.swipeUser(context, swipeData);
-      // Checking if both were successfully retrieved and are not null
-      final bool isMatch = checkForMatch(response);
-      if (isMatch) {
-        _enqueuePopup('You have a new match!');
-      }
-      debugPrintCustom('Swipe response: $response');
-      return true;
-    } catch (e) {
-      debugPrintCustom('Error occurred while swiping: $e');
-      return false;
-    }
+    // Stub implementation - no API call
+    debugPrintCustom('Stub: Swipe API call skipped');
+    return true;
   }
 
-  // Handle the last card swipe scenario
+  // Handle the last card swipe scenario (stub for UI-only mode)
   Future<bool> _handleLastCardSwipe(int currentIndex,
       Map<String, String> swipeData, Function onLastCardSwipe) async {
-    try {
-      final response = await ApiService.swipeUser(context, swipeData);
-      // Checking if both were successfully retrieved and are not null
-      final bool isMatch = checkForMatch(response);
-      if (isMatch) {
-        _enqueuePopup('You have a new match!');
-      }
-      debugPrintCustom('Last card swipe response: $response');
-    } catch (e) {
-      debugPrintCustom('Error occurred while swiping the last card: $e');
-    }
-
+    // Stub implementation - no API call
+    debugPrintCustom('Stub: Last card swipe API call skipped');
     onLastCardSwipe(currentIndex);
     return false;
   }
