@@ -1,0 +1,1 @@
+enum BlockType { active, block }
