@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:tutoke_app/controllers/auth_controller.dart';
-import 'package:tutoke_app/controllers/profile_controller.dart';
-import 'package:tutoke_app/providers/user_provider.dart';
 import 'package:tutoke_app/ui/screens/authentication/screens/signup.dart';
 import 'package:tutoke_app/ui/screens/discovery/screens/user_main.dart';
 import 'package:tutoke_app/util/constants/colors.dart';
-import 'package:provider/provider.dart';
 import 'package:tutoke_app/ui/components/buttons/solid_icon_button.dart';
 
 class Login extends StatefulWidget {
@@ -18,16 +14,9 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
-  late AuthController _authController;
-  late ProfileController _profileController;
-
   @override
   void initState() {
     super.initState();
-    _authController = AuthController();
-    _profileController = ProfileController(
-      Provider.of<UserProvider>(context, listen: false),
-    );
   }
 
   @override
